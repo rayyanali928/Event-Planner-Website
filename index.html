@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evermore Events — Moments Into Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#F5EDE6;--burgundy:#5C1A24;--plum:#2D1A1F;--teal:#29A9A0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;width:100%;background:var(--cream);color:var(--plum);font-family:Lato,sans-serif}
+    h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;line-height:1.05}
+    h1,h2{font-weight:600}
+    h1{font-size:clamp(3.5rem,7vw,7rem)}
+    h2{font-size:clamp(2.8rem,5vw,5rem)}
+    h3{font-size:clamp(1.65rem,2.5vw,2.4rem)}
+    p{line-height:1.7}
+    button,a,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{text-decoration:none}
+    a,button,.service-card,.gallery-item,.process-number,.faq-item,.chip{transition:transform .3s ease,background .3s ease,color .3s ease,box-shadow .3s ease,opacity .3s ease}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+    section{scroll-margin-top:110px}
+    .section-pad{padding:clamp(75px,9vw,135px) 6%}
+    .inner{max-width:1250px;margin:0 auto}
+    .eyebrow{text-transform:uppercase;letter-spacing:.26em;font-size:.73rem;font-weight:900}
+    .rule{width:65px;height:2px;background:var(--teal);margin:22px 0}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:50px;border:1px solid transparent;font-weight:900;min-height:50px;text-align:center}
+    .btn-teal{background:var(--teal);color:var(--plum)}
+    .btn-teal:hover,.btn-teal:active,.btn-teal:focus-visible{background:var(--burgundy);color:var(--cream);transform:translateY(-3px)}
+    .btn-outline{border-color:var(--cream);color:var(--cream);background:transparent}
+    .btn-outline:hover,.btn-outline:active,.btn-outline:focus-visible{background:var(--cream);color:var(--plum);transform:translateY(-3px)}
+    .btn-dark{background:var(--burgundy);color:var(--cream)}
+    .btn-dark:hover,.btn-dark:active,.btn-dark:focus-visible{background:var(--teal);color:var(--plum);transform:translateY(-3px)}
+    .muted{opacity:.83}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Floating navigation */
+    .nav-shell{position:fixed;top:20px;left:5%;width:90%;z-index:70;background:var(--cream);border-radius:42px;box-shadow:0 15px 40px #2D1A1F33;transition:background .3s,transform .3s}
+    .nav-shell.scrolled{background:var(--plum);transform:scale(.98)}
+    .nav-content{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:20px}
+    .nav-side{display:flex;align-items:center;gap:clamp(12px,2vw,28px);flex:1}
+    .nav-side.right{justify-content:flex-end}
+    .nav-link{color:var(--plum);font-size:.85rem;font-weight:700;white-space:nowrap;position:relative}
+    .nav-link:after{content:"";position:absolute;bottom:-7px;left:50%;width:0;height:2px;background:var(--teal);transition:width .3s,left .3s}
+    .nav-link:hover,.nav-link:focus-visible,.nav-link:active{color:var(--teal)}
+    .nav-link:hover:after,.nav-link:focus-visible:after{width:100%;left:0}
+    .scrolled .nav-link{color:var(--cream)}
+    .scrolled .nav-link:hover{color:var(--teal)}
+    .brand-medallion{flex:none;width:98px;height:98px;margin-bottom:-25px;display:grid;place-items:center;border-radius:50%;background:var(--burgundy);border:5px solid var(--cream);color:var(--cream);text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.48rem;font-weight:700;line-height:.9;box-shadow:0 10px 24px #2D1A1F44}
+    .brand-medallion:hover{background:var(--teal);color:var(--plum);transform:translateY(-3px)}
+    .nav-cta{font-size:.8rem;padding:11px 16px;min-height:42px}
+    .hamburger{display:none;border:0;background:transparent;color:var(--plum);padding:10px}
+    .scrolled .hamburger{color:var(--cream)}
+    .mobile-menu{position:fixed;inset:0;background:var(--burgundy);color:var(--cream);z-index:80;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:"Cormorant Garamond",serif;color:var(--cream);font-size:clamp(2.4rem,8vw,4rem);opacity:0;animation:menuIn .4s forwards}
+    .mobile-menu a:hover,.mobile-menu a:focus-visible{color:var(--teal);transform:scale(1.05)}
+    .mobile-menu a:nth-of-type(2){animation-delay:.06s}
+    .mobile-menu a:nth-of-type(3){animation-delay:.12s}
+    .mobile-menu a:nth-of-type(4){animation-delay:.18s}
+    .mobile-menu a:nth-of-type(5){animation-delay:.24s}
+    .mobile-menu a:nth-of-type(6){animation-delay:.3s}
+    .mobile-close{position:absolute;right:7%;top:30px;background:var(--teal);color:var(--plum);border:0;border-radius:50%;width:48px;height:48px;font-size:2rem}
+    @keyframes menuIn{to{opacity:1;transform:translateY(0)}}
+
+    /* Hero */
+    .hero{min-height:100vh;min-height:100svh;background:var(--burgundy);color:var(--cream);position:relative;overflow:hidden;display:flex;align-items:center;padding:150px 6% 80px}
+    .hero:before{content:"";position:absolute;inset:0;opacity:.32;background-image:radial-gradient(var(--teal) 1px,transparent 1px);background-size:48px 48px;animation:drift 25s linear infinite}
+    .hero:after{content:"";position:absolute;right:20%;top:12%;width:350px;height:350px;border-radius:50%;border:1px solid var(--teal);opacity:.35}
+    @keyframes drift{to{background-position:48px -48px}}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:7%;width:100%}
+    .hero-copy{max-width:700px}
+    .hero-copy h1{margin:18px 0 20px}
+    .hero-copy p{max-width:530px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0}
+    .hero-arch{height:min(620px,65vw);min-height:380px;border-radius:48% 48% 8px 8px;overflow:hidden;border:8px solid var(--cream);box-shadow:22px 22px 0 var(--plum);transform:rotate(2deg)}
+    .hero-arch img{width:100%;height:100%;object-fit:cover}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chip{border:1px solid var(--teal);border-radius:40px;padding:8px 15px;background:transparent;color:var(--cream);font-size:.78rem}
+    .chip:hover,.chip:active,.chip:focus-visible,.chip.selected{background:var(--teal);color:var(--plum);box-shadow:0 0 18px #29A9A088;transform:translateY(-2px)}
+
+    /* Stats */
+    .stats{background:var(--plum);color:var(--cream);padding:37px 6%}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+    .stat-number{font:700 clamp(2.6rem,4vw,4rem) "Cormorant Garamond",serif;color:var(--teal)}
+    .stats p{margin:3px 0}
+
+    /* Services */
+    .section-heading{max-width:710px;margin-bottom:48px}
+    .section-heading h2{color:var(--burgundy);margin:12px 0}
+    .dark-section .section-heading h2{color:var(--cream)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+    .service-card{min-height:250px;padding:35px;border:1px solid var(--burgundy);border-radius:100px 100px 20px 20px;background:var(--cream)}
+    .service-card svg{color:var(--teal);width:32px;height:32px}
+    .service-card h3{color:var(--burgundy);margin:25px 0 8px}
+    .service-card:hover,.service-card:focus-within{transform:translateY(-9px);background:var(--burgundy);color:var(--cream)}
+    .service-card:nth-child(3n+2):hover{background:var(--plum)}
+    .service-card:nth-child(3n):hover{background:var(--teal);color:var(--plum)}
+    .service-card:hover h3{color:var(--cream)}
+    .service-card:nth-child(3n):hover h3,.service-card:nth-child(3n):hover svg{color:var(--plum)}
+
+    /* Feature panels and fields */
+    .dark-section{background:var(--plum);color:var(--cream)}
+    .feature-panel{border:1px solid var(--teal);border-radius:30px;padding:clamp(24px,4vw,50px);background:var(--burgundy);color:var(--cream)}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+    .field label{font-weight:700;font-size:.84rem}
+    .field input:not([type=range]):not([type=checkbox]),.field select,.field textarea{width:100%;border:1px solid var(--plum);background:var(--cream);color:var(--plum);border-radius:13px;padding:16px;min-height:53px}
+    .field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px #29A9A066;outline:1px solid var(--teal)}
+    .field input[type=range]{width:100%;accent-color:var(--teal)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+    .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .check-grid label{display:flex;gap:9px;align-items:center;cursor:pointer}
+    .check-grid input{accent-color:var(--teal);width:18px;height:18px}
+    .total{font:700 clamp(3rem,5vw,5rem) "Cormorant Garamond",serif;color:var(--teal)}
+    .bar-row{margin:15px 0}
+    .bar-label{display:flex;justify-content:space-between;gap:10px;font-size:.83rem;margin-bottom:6px}
+    .bar-track{height:9px;border-radius:12px;background:var(--plum);overflow:hidden}
+    .bar-fill{height:100%;width:0;background:var(--teal);border-radius:12px;transition:width .5s}
+    .note{font-size:.82rem;opacity:.85}
+
+    /* Style quiz */
+    .quiz-card{background:var(--cream);border:1px solid var(--burgundy);border-radius:25px;padding:clamp(22px,4vw,48px)}
+    .quiz-progress{height:8px;border-radius:10px;background:var(--plum);overflow:hidden;margin:23px 0}
+    .quiz-progress span{display:block;height:100%;background:var(--teal);transition:width .3s}
+    .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+    .answer{min-height:75px;border:1px solid var(--burgundy);background:var(--cream);color:var(--plum);border-radius:15px;font-weight:700;text-align:left;padding:20px}
+    .answer:hover,.answer:focus-visible,.answer:active{background:var(--burgundy);color:var(--cream);transform:translateY(-3px)}
+    .quiz-result{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+    .quiz-result img{width:100%;height:310px;object-fit:cover;border-radius:140px 140px 15px 15px}
+
+    /* Timeline */
+    .timeline-list{position:relative;border-left:2px solid var(--teal);margin:35px 0 0 12px;padding-left:35px}
+    .milestone{position:relative;padding:0 0 26px}
+    .milestone:before{content:"";position:absolute;left:-43px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--teal)}
+    .milestone label{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+    .milestone input{accent-color:var(--teal);width:21px;height:21px;flex:none}
+    .milestone strong{color:var(--cream)}
+    .milestone small{display:block;margin-top:4px}
+    .countdown{color:var(--teal);font:700 3rem "Cormorant Garamond",serif}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .gallery-item{position:relative;overflow:hidden;border-radius:160px 160px 18px 18px;height:330px;background:var(--burgundy)}
+    .gallery-item:nth-child(2n){height:280px;margin-top:50px}
+    .gallery-item:hover{transform:translateY(-5px)}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .gallery-item:hover img{transform:scale(1.09)}
+    .gallery-caption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,var(--burgundy));color:var(--cream);padding:40px 18px 19px;font:600 1.65rem "Cormorant Garamond",serif}
+
+    /* Packages and process */
+    .package-card{border:1px solid var(--burgundy);border-radius:23px;padding:35px;background:var(--cream);display:flex;flex-direction:column;min-height:390px}
+    .package-card.featured{background:var(--teal);color:var(--plum);transform:translateY(-12px)}
+    .package-card:hover{background:var(--burgundy);color:var(--cream);transform:translateY(-9px)}
+    .package-card.featured:hover{background:var(--plum);color:var(--cream)}
+    .package-card h3{color:var(--burgundy)}
+    .package-card:hover h3{color:var(--cream)}
+    .package-card ul{list-style:none;padding:0;margin:20px 0 28px;line-height:2}
+    .package-card li:before{content:"✓";color:var(--teal);margin-right:10px}
+    .package-card.featured li:before{color:var(--plum)}
+    .package-card .btn{margin-top:auto}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+    .process-grid:before{content:"";position:absolute;top:37px;left:10%;right:10%;height:2px;background:var(--teal)}
+    .process-step{position:relative;text-align:center}
+    .process-number{display:grid;place-items:center;margin:0 auto 23px;width:76px;height:76px;border:2px solid var(--teal);border-radius:50%;background:var(--plum);color:var(--cream);font:700 2rem "Cormorant Garamond",serif}
+    .process-step:hover .process-number{background:var(--teal);color:var(--plum);transform:scale(1.1)}
+    .process-step h3{margin:0}
+
+    /* Testimonials and FAQ */
+    .testimonial-box{max-width:800px;margin:auto;text-align:center}
+    .stars{color:var(--teal);letter-spacing:.25em;font-size:1.5rem}
+    .review-quote{font:500 clamp(1.7rem,3vw,2.6rem)/1.35 "Cormorant Garamond",serif}
+    .slider-controls{display:flex;justify-content:center;gap:14px;margin-top:28px}
+    .round-button{width:48px;height:48px;border-radius:50%;border:1px solid var(--teal);background:transparent;color:var(--plum);font-size:1.5rem}
+    .round-button:hover{background:var(--teal);color:var(--plum);transform:scale(1.08)}
+    .faq-wrap{max-width:850px;margin:auto}
+    .faq-item{border-bottom:1px solid var(--burgundy);border-radius:12px;margin-bottom:8px;overflow:hidden}
+    .faq-item[open]{background:var(--burgundy);color:var(--cream)}
+    .faq-item summary{padding:22px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}
+    .faq-item summary:after{content:"+";font-size:1.3rem;color:var(--teal)}
+    .faq-item[open] summary:after{content:"−"}
+    .faq-item:hover{transform:translateX(4px)}
+    .faq-item p{padding:0 22px 22px;margin:0}
+
+    /* Enquiry form */
+    .enquiry-card{display:grid;grid-template-columns:35% 65%;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px #2D1A1F22}
+    .enquiry-side{background:var(--burgundy);color:var(--cream);padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between}
+    .side-arch{width:80%;height:220px;margin:35px auto 0;border:2px solid var(--teal);border-radius:50% 50% 6px 6px;display:grid;place-items:center;font:600 5rem "Cormorant Garamond",serif;color:var(--teal)}
+    .enquiry-main{padding:clamp(24px,4vw,54px);background:var(--cream)}
+    .step-ribbon{display:flex;justify-content:space-between;gap:6px;margin-bottom:30px}
+    .step-stop{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700}
+    .step-stop b{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:var(--plum);color:var(--cream)}
+    .step-stop.active b,.step-stop.done b{background:var(--teal);color:var(--plum)}
+    .form-chip{color:var(--plum);border-color:var(--burgundy)}
+    .form-chip.selected,.form-chip:hover{color:var(--plum)}
+    .form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .error{color:var(--burgundy);font-size:.8rem;min-height:18px;margin:4px 0}
+    .status{font-weight:700;min-height:25px}
+
+    /* Contact and footer */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+    .contact-grid a:not(.btn){color:var(--burgundy);font-weight:700}
+    .contact-grid a:not(.btn):hover{color:var(--teal)}
+    .map-placeholder{min-height:330px;border:2px solid var(--teal);border-radius:160px 160px 20px 20px;background:radial-gradient(circle at 30% 30%,var(--teal) 2px,transparent 3px),linear-gradient(35deg,var(--cream) 48%,var(--burgundy) 49%,var(--burgundy) 50%,var(--cream) 51%);background-size:40px 40px,100% 100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+    .map-placeholder span{background:var(--plum);color:var(--cream);padding:13px 19px;border-radius:35px}
+    .socials{display:flex;gap:16px;margin-top:25px}
+    .socials a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--burgundy)}
+    .socials a:hover{background:var(--teal);color:var(--plum);transform:translateY(-3px)}
+    footer{background:var(--plum);color:var(--cream);padding:65px 6% 25px}
+    .footer-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+    .footer-brand{font-weight:700;font-size:1.6rem}
+    .footer-links{display:flex;flex-wrap:wrap;gap:18px}
+    .footer-links a{color:var(--cream)}
+    .footer-links a:hover{color:var(--teal)}
+    .footer-rule{border-top:1px solid var(--teal)}
+    .floating-wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--plum);box-shadow:0 0 0 0 #29A9A099;animation:pulse 2.2s infinite}
+    .floating-wa:hover{background:var(--burgundy);color:var(--cream);transform:scale(1.08)}
+    @keyframes pulse{60%{box-shadow:0 0 0 14px #29A9A000}100%{box-shadow:0 0 0 0 #29A9A000}}
+
+    /* Responsive */
+    @media(max-width:1100px){.nav-side{gap:11px}.nav-link{font-size:.73rem}.nav-cta{display:none}.grid-3{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.nav-shell{left:5%;width:90%}.nav-content{height:68px;padding:0 20px}.nav-side{display:none}.hamburger{display:block;margin-left:auto}.brand-medallion{width:78px;height:78px;margin-bottom:-18px;font-size:1.2rem}.hero{padding-top:145px}.hero-grid{grid-template-columns:1fr}.hero-arch{height:390px;min-height:0;max-width:360px;margin:20px auto 0}.hero-copy h1{font-size:clamp(3.4rem,12vw,5.5rem)}.stats-grid,.field-grid,.two-col,.contact-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.process-grid:before{display:none}.enquiry-card{grid-template-columns:1fr}.enquiry-side{min-height:230px}.side-arch{display:none}}
+    @media(max-width:540px){.stats-grid,.grid-3,.field-grid,.two-col,.contact-grid,.answers,.quiz-result{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.gallery-item{height:260px}.gallery-item:nth-child(2n){height:220px;margin-top:35px}.step-stop{font-size:.66rem}.step-stop b{width:25px;height:25px}.package-card.featured{transform:none}.section-pad{padding:70px 6%}.hero-actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header>
+    <nav id="nav" class="nav-shell" aria-label="Main navigation">
+      <div class="nav-content">
+        <div class="nav-side">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#enquiry">Plan Your Event</a>
+        </div>
+        <a href="#home" class="brand-medallion" aria-label="Evermore Events home">E<br>E</a>
+        <div class="nav-side right">
+          <a class="nav-link" href="#gallery">Gallery</a>
+          <a class="nav-link" href="#packages">Packages</a>
+          <a class="nav-link" href="#contact">Contact</a>
+          <a class="btn btn-teal nav-cta" href="#enquiry">Plan My Event</a>
+        </div>
+        <button id="menu-open" class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu"></i></button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <button id="menu-close" class="mobile-close" type="button" aria-label="Close menu">×</button>
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#enquiry">Plan Your Event</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a><a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+      <div class="inner hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">EVERMORE EVENTS · CELEBRATIONS REIMAGINED</span>
+          <h1>We Turn Your Moments Into Memories</h1>
+          <div class="rule"></div>
+          <p>Beautifully imagined celebrations, thoughtfully planned from the first hello to the final dance.</p>
+          <div class="hero-actions">
+            <a class="btn btn-teal" href="#enquiry">Plan My Event <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline wa-link" href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+          <div class="chips" aria-label="Events we plan">
+            <span class="chip">Weddings</span><span class="chip">Corporate</span><span class="chip">Birthdays</span><span class="chip">Engagements</span><span class="chip">Baby Showers</span><span class="chip">Festivals</span>
+          </div>
+        </div>
+        <div class="hero-arch">
+          <img src="images/ep1.jpeg" alt="Elegant candlelit event tables arranged for a celebration">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats" class="stats" aria-label="Our experience">
+      <div class="inner stats-grid">
+        <div><div class="stat-number" data-target="500" data-suffix="+">0</div><p>Events created</p></div>
+        <div><div class="stat-number" data-target="12">0</div><p>Years of magic</p></div>
+        <div><div class="stat-number" data-target="98" data-suffix="%">0</div><p>Happy clients</p></div>
+        <div><div class="stat-number" data-target="40" data-suffix="+">0</div><p>Venue partners</p></div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">WHAT WE CREATE</span>
+          <h2>A celebration for every story.</h2>
+          <div class="rule"></div>
+          <p>From intimate gatherings to once-in-a-lifetime occasions, every detail is made yours.</p>
+        </div>
+        <div class="grid-3">
+          <article class="service-card reveal"><i data-lucide="heart"></i><h3>Weddings</h3><p>Romantic celebrations tailored to the way your story deserves to be told.</p></article>
+          <article class="service-card reveal"><i data-lucide="briefcase-business"></i><h3>Corporate Events</h3><p>Polished experiences that bring people, purpose, and ideas together.</p></article>
+          <article class="service-card reveal"><i data-lucide="cake"></i><h3>Birthday Parties</h3><p>Joyful milestones with thoughtful details for every generation.</p></article>
+          <article class="service-card reveal"><i data-lucide="gem"></i><h3>Engagements and Proposals</h3><p>An unforgettable setting for your most meaningful question.</p></article>
+          <article class="service-card reveal"><i data-lucide="baby"></i><h3>Baby Showers</h3><p>A tender welcome filled with warmth, wonder, and a little magic.</p></article>
+          <article class="service-card reveal"><i data-lucide="sparkles"></i><h3>Cultural Festivals</h3><p>Vibrant celebrations that honor tradition with fresh imagination.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUDGET ESTIMATOR ===== -->
+    <section id="estimator" class="section-pad dark-section">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">PLAN WITH CONFIDENCE</span>
+          <h2>Event Budget Estimator</h2>
+          <div class="rule"></div>
+          <p>Start with an idea of your investment, then let us shape the details together.</p>
+        </div>
+        <div class="feature-panel two-col reveal">
+          <div>
+            <div class="field">
+              <label for="estimate-type">Event type</label>
+              <select id="estimate-type"><option>Wedding</option><option>Corporate Event</option><option>Birthday Party</option><option>Engagement</option><option>Baby Shower</option><option>Cultural Festival</option></select>
+            </div>
+            <div class="field">
+              <label for="estimate-guests">Guests: <output id="estimate-guests-value">150</output></label>
+              <input id="estimate-guests" type="range" min="20" max="1000" step="10" value="150">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="estimate-venue">Venue style</label>
+                <select id="estimate-venue"><option>Indoor Hall</option><option>Garden</option><option>Banquet</option><option>Destination</option></select>
+              </div>
+              <div class="field">
+                <label for="estimate-catering">Catering level</label>
+                <select id="estimate-catering"><option>Standard</option><option>Premium</option><option>Luxury</option></select>
+              </div>
+            </div>
+            <fieldset>
+              <legend class="font-bold mb-3">Make it yours</legend>
+              <div class="check-grid">
+                <label><input type="checkbox" class="estimate-extra" value="Decor"> Decor</label>
+                <label><input type="checkbox" class="estimate-extra" value="Photography"> Photography</label>
+                <label><input type="checkbox" class="estimate-extra" value="Live Music"> Live Music</label>
+                <label><input type="checkbox" class="estimate-extra" value="Lighting"> Lighting</label>
+                <label><input type="checkbox" class="estimate-extra" value="Floral Arrangement"> Floral Arrangement</label>
+                <label><input type="checkbox" class="estimate-extra" value="Invitation Design"> Invitation Design</label>
+              </div>
+            </fieldset>
+          </div>
+          <div>
+            <span class="eyebrow">YOUR ESTIMATED TOTAL</span>
+            <div id="estimate-total" class="total" aria-live="polite">Rs. 0</div>
+            <div id="estimate-bars"></div>
+            <a id="quote-link" class="btn btn-teal mt-6" href="#enquiry">Get a Detailed Quote</a>
+            <p class="note mt-4">Estimates only. Final quote depends on your requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STYLE QUIZ ===== -->
+    <section id="style-quiz" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">FIND YOUR INSPIRATION</span>
+          <h2>Find Your Event Style</h2>
+          <div class="rule"></div>
+          <p>Four little choices. One celebration that feels unmistakably yours.</p>
+        </div>
+        <div class="quiz-card reveal">
+          <div id="quiz-flow">
+            <p id="quiz-step-label" class="eyebrow" aria-live="polite">QUESTION 1 OF 4</p>
+            <div class="quiz-progress"><span id="quiz-progress-fill" style="width:25%"></span></div>
+            <div class="quiz-question">
+              <h3>What feels like your perfect atmosphere?</h3>
+              <div class="answers">
+                <button class="answer" type="button" data-answer="Royal">Royal</button>
+                <button class="answer" type="button" data-answer="Garden">Garden</button>
+                <button class="answer" type="button" data-answer="Modern">Modern</button>
+                <button class="answer" type="button" data-answer="Rustic">Rustic</button>
+              </div>
+            </div>
+            <div class="quiz-question hidden">
+              <h3>How many people are coming?</h3>
+              <div class="answers">
+                <button class="answer" type="button" data-answer="Intimate">Intimate</button>
+                <button class="answer" type="button" data-answer="Medium">Medium</button>
+                <button class="answer" type="button" data-answer="Grand">Grand</button>
+              </div>
+            </div>
+            <div class="quiz-question hidden">
+              <h3>When does the magic happen?</h3>
+              <div class="answers">
+                <button class="answer" type="button" data-answer="Day">Day</button>
+                <button class="answer" type="button" data-answer="Sunset">Sunset</button>
+                <button class="answer" type="button" data-answer="Night">Night</button>
+              </div>
+            </div>
+            <div class="quiz-question hidden">
+              <h3>Which color mood speaks to you?</h3>
+              <div class="answers">
+                <button class="answer" type="button" data-answer="Warm">Warm</button>
+                <button class="answer" type="button" data-answer="Soft">Soft</button>
+                <button class="answer" type="button" data-answer="Bold">Bold</button>
+                <button class="answer" type="button" data-answer="Elegant">Elegant</button>
+              </div>
+            </div>
+            <button id="quiz-back" class="btn btn-dark mt-6 hidden" type="button">← Back</button>
+          </div>
+          <div id="quiz-result" class="quiz-result hidden" aria-live="polite">
+            <img src="images/ep2.jpeg" alt="Romantic event table with floral styling and warm lighting">
+            <div>
+              <span class="eyebrow">YOUR CELEBRATION STYLE</span>
+              <h3 id="result-name" class="mt-3"></h3>
+              <p id="result-description"></p>
+              <div class="flex gap-3 flex-wrap mt-6">
+                <a id="plan-theme" class="btn btn-dark" href="#enquiry">Plan This Theme</a>
+                <button id="retake-quiz" class="btn btn-teal" type="button">Retake Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLANNING TIMELINE ===== -->
+    <section id="timeline" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">ONE STEP AT A TIME</span>
+          <h2>Planning Timeline Generator</h2>
+          <div class="rule"></div>
+          <p>Choose your date and see the milestones that make everything fall into place.</p>
+        </div>
+        <div class="feature-panel reveal">
+          <div class="field max-w-sm">
+            <label for="timeline-date">Your event date</label>
+            <input id="timeline-date" type="date">
+          </div>
+          <div id="countdown" class="countdown" aria-live="polite"></div>
+          <div id="timeline-list" class="timeline-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery" class="section-pad dark-section">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">THE MOMENTS WE MAKE</span>
+          <h2>A glimpse of the extraordinary.</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep3.jpeg" alt="Elegant wedding reception tables with floral arrangements"><figcaption class="gallery-caption">The Garden Vows</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep2.jpeg" alt="Warmly lit formal celebration dining room"><figcaption class="gallery-caption">A Royal Evening</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep5.jpeg" alt="Wedding table set for an outdoor celebration"><figcaption class="gallery-caption">Sunset Celebration</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep6.jpeg" alt="Decorated venue ready for a special occasion"><figcaption class="gallery-caption">The Grand Gathering</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep7.jpeg" alt="Soft celebratory floral arrangement"><figcaption class="gallery-caption">Bloom &amp; Belong</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep8.jpeg" alt="Festive evening reception with warm lights"><figcaption class="gallery-caption">Dancing After Dark</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep9.jpeg" alt="Intimately arranged wedding reception tables"><figcaption class="gallery-caption">The Intimate Table</figcaption></figure>
+          <figure class="gallery-item reveal"><img loading="lazy" src="images/ep10.jpeg" alt="Couple celebrating together at an elegant event"><figcaption class="gallery-caption">Forever Begins</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PACKAGES ===== -->
+    <section id="packages" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">YOUR CELEBRATION, YOUR WAY</span>
+          <h2>Thoughtful ways to celebrate.</h2>
+          <div class="rule"></div>
+          <p>Three starting points. Every experience is tailored to you.</p>
+        </div>
+        <div class="grid-3">
+          <article class="package-card reveal">
+            <span class="eyebrow">THE BEAUTIFUL BASICS</span>
+            <h3>Essential</h3>
+            <p>An effortless foundation for a memorable occasion.</p>
+            <ul><li>Planning consultation</li><li>Venue guidance</li><li>Event-day coordination</li><li>Vendor recommendations</li></ul>
+            <a class="btn btn-dark package-request" data-package="Essential" href="#enquiry">Request This Package</a>
+          </article>
+          <article class="package-card featured reveal">
+            <span class="eyebrow">THE FULL EXPERIENCE</span>
+            <h3>Signature</h3>
+            <p>More support, more detail, more room to dream.</p>
+            <ul><li>Everything in Essential</li><li>Concept and design direction</li><li>Vendor coordination</li><li>Timeline and guest experience</li></ul>
+            <a class="btn btn-dark package-request" data-package="Signature" href="#enquiry">Request This Package</a>
+          </article>
+          <article class="package-card reveal">
+            <span class="eyebrow">THE EXTRAORDINARY</span>
+            <h3>Grand</h3>
+            <p>Our most complete, deeply considered celebration.</p>
+            <ul><li>Everything in Signature</li><li>Bespoke event styling</li><li>Full planning management</li><li>Premium on-site team</li></ul>
+            <a class="btn btn-dark package-request" data-package="Grand" href="#enquiry">Request This Package</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section id="process" class="section-pad dark-section">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">HOW THE MAGIC HAPPENS</span>
+          <h2>From first hello to forever.</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="process-grid">
+          <div class="process-step reveal"><div class="process-number">01</div><h3>Consult</h3><p>We listen to your story.</p></div>
+          <div class="process-step reveal"><div class="process-number">02</div><h3>Design</h3><p>We dream up every detail.</p></div>
+          <div class="process-step reveal"><div class="process-number">03</div><h3>Plan</h3><p>We bring it all together.</p></div>
+          <div class="process-step reveal"><div class="process-number">04</div><h3>Celebrate</h3><p>You enjoy every moment.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">KIND WORDS</span>
+          <h2>Love notes from our clients.</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="testimonial-box reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="review" aria-live="polite">
+            <p class="review-quote">“Every detail felt like us. We were free to be present, laugh, and enjoy the day we had imagined.”</p>
+            <strong>— Ayesha &amp; Hamza</strong>
+          </div>
+          <div class="review hidden">
+            <p class="review-quote">“Our team celebration was effortless and beautiful. The whole experience felt thoughtful from start to finish.”</p>
+            <strong>— Sara K.</strong>
+          </div>
+          <div class="review hidden">
+            <p class="review-quote">“They took one small idea and turned it into a truly unforgettable evening for our family.”</p>
+            <strong>— Mariam R.</strong>
+          </div>
+          <div class="slider-controls">
+            <button id="review-prev" class="round-button" type="button" aria-label="Previous review">‹</button>
+            <button id="review-next" class="round-button" type="button" aria-label="Next review">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">GOOD TO KNOW</span>
+          <h2>Questions, answered.</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="faq-wrap">
+          <details class="faq-item"><summary>How early should we get in touch?</summary><p>For larger celebrations, getting in touch 9–12 months ahead gives us the most flexibility. We can also discuss shorter timelines.</p></details>
+          <details class="faq-item"><summary>Can you work with a venue we've already booked?</summary><p>Absolutely. We can build a plan around your chosen space and coordinate with its team.</p></details>
+          <details class="faq-item"><summary>Do you offer custom packages?</summary><p>Yes. Our packages are starting points, and we tailor every proposal to your priorities.</p></details>
+          <details class="faq-item"><summary>Can we bring our own vendors?</summary><p>Of course. We are happy to collaborate with trusted vendors you have already selected.</p></details>
+          <details class="faq-item"><summary>Do you plan events outside the city?</summary><p>Yes. Share your destination in your enquiry and we will discuss the possibilities.</p></details>
+          <details class="faq-item"><summary>What happens after we send an enquiry?</summary><p>Once your enquiry reaches us, our team will get in touch to understand your plans and discuss next steps.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ENQUIRY FORM ===== -->
+    <section id="enquiry" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">LET'S BEGIN</span>
+          <h2>Tell Us About Your Event</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="enquiry-card reveal">
+          <aside class="enquiry-side">
+            <div>
+              <span class="eyebrow">EVERMORE EVENTS</span>
+              <h3 class="mt-8">The most beautiful celebrations begin with a conversation.</h3>
+              <p>Tell us what you are dreaming of. We would love to hear your story.</p>
+            </div>
+            <div class="side-arch" aria-hidden="true">E</div>
+          </aside>
+          <div class="enquiry-main">
+            <div class="step-ribbon" aria-label="Form progress">
+              <div class="step-stop active"><b>1</b><span>You</span></div>
+              <div class="step-stop"><b>2</b><span>Your Event</span></div>
+              <div class="step-stop"><b>3</b><span>Final Details</span></div>
+            </div>
+
+            <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
+            <form id="enquiry-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+              <div class="form-step">
+                <h3 class="mb-6">First, let's meet.</h3>
+                <div class="field">
+                  <label for="form-name">Your name *</label>
+                  <input id="form-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                  <small class="error" id="error-name"></small>
+                </div>
+                <div class="field">
+                  <label for="form-email">Email address *</label>
+                  <input id="form-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                  <small class="error" id="error-email"></small>
+                </div>
+                <div class="field">
+                  <label for="form-phone">Phone number *</label>
+                  <input id="form-phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 300 000 0000" required>
+                  <small class="error" id="error-phone"></small>
+                </div>
+              </div>
+
+              <div class="form-step hidden">
+                <h3 class="mb-6">Picture your day.</h3>
+                <fieldset class="mb-6">
+                  <legend class="font-bold mb-3">Event type *</legend>
+                  <div id="form-event-chips" class="chips">
+                    <button class="chip form-chip" type="button" data-value="Wedding">Wedding</button>
+                    <button class="chip form-chip" type="button" data-value="Corporate Event">Corporate</button>
+                    <button class="chip form-chip" type="button" data-value="Birthday Party">Birthday</button>
+                    <button class="chip form-chip" type="button" data-value="Engagement">Engagement</button>
+                    <button class="chip form-chip" type="button" data-value="Baby Shower">Baby Shower</button>
+                    <button class="chip form-chip" type="button" data-value="Cultural Festival">Festival</button>
+                  </div>
+                  <small class="error" id="error-event"></small>
+                </fieldset>
+                <input id="form-event-type" name="event_type" type="hidden" required>
+                <div class="field">
+                  <label for="form-date">Event date *</label>
+                  <input id="form-date" name="event_date" type="date" required>
+                  <small class="error" id="error-date"></small>
+                </div>
+                <div class="field">
+                  <label for="form-guests">Guest count: <output id="form-guests-value">150</output></label>
+                  <input id="form-guests" name="guest_count" type="range" min="20" max="1000" step="10" value="150">
+                </div>
+                <div class="field">
+                  <label for="form-package">Preferred package</label>
+                  <select id="form-package" name="preferred_package"><option value="">Not sure yet</option><option>Essential</option><option>Signature</option><option>Grand</option></select>
+                </div>
+              </div>
+
+              <div class="form-step hidden">
+                <h3 class="mb-6">The finishing touches.</h3>
+                <div class="field">
+                  <label for="form-budget">Approximate budget: <output id="form-budget-value">Rs. 1,000,000</output></label>
+                  <input id="form-budget" name="budget_range" type="range" min="100000" max="10000000" step="100000" value="1000000">
+                </div>
+                <div class="field">
+                  <label for="form-source">How did you hear about us?</label>
+                  <select id="form-source" name="referral_source"><option value="">Select an option</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Friend or family</option><option>Search engine</option><option>Other</option></select>
+                </div>
+                <div class="field">
+                  <label for="form-notes">Tell us more</label>
+                  <textarea id="form-notes" name="notes" rows="5" placeholder="The little details you are dreaming of..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="form-back" class="btn btn-dark hidden" type="button">← Back</button>
+                <button id="form-next" class="btn btn-teal" type="button">Next →</button>
+                <button id="form-submit" class="btn btn-teal hidden" type="submit"><span class="submit-ready">Send My Event Brief</span><span class="submit-sending hidden">Sending...</span></button>
+              </div>
+              <p id="form-status" class="status mt-4" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section-pad">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">STAY IN TOUCH</span>
+          <h2>Let's make something beautiful.</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="contact-grid">
+          <div class="reveal">
+            <h3>Come say hello.</h3>
+            <p><strong>Address</strong><br>Clifton, Karachi, Pakistan</p>
+            <p><strong>Opening hours</strong><br>Monday–Saturday · 10:00 AM–6:00 PM</p>
+            <p><strong>Phone</strong><br><a href="tel:+923000000000">+92 300 000 0000</a></p>
+            <p><strong>Email</strong><br><a href="mailto:hello@evermoreevents.example">hello@evermoreevents.example</a></p>
+            <a class="btn btn-teal wa-link mt-3" href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <div class="socials">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span aria-hidden="true">♪</span></a>
+            </div>
+          </div>
+          <div class="map-placeholder reveal" role="img" aria-label="Decorative location illustration for Clifton, Karachi">
+            <span>Find us in Clifton, Karachi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="inner">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-brand">Evermore Events</h3>
+          <p>Because beautiful moments deserve to last forever.</p>
+        </div>
+        <div>
+          <strong>Explore</strong>
+          <nav class="footer-links mt-4" aria-label="Footer navigation">
+            <a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a><a href="#enquiry">Plan Your Event</a><a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+      <p class="footer-rule mt-12 pt-5">© 2026 Evermore Events. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a class="floating-wa wa-link" href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i data-lucide="message-circle"></i></a>
+
+  <script>
+    // ===== SETTINGS: edit this =====
+    // WhatsApp number with country code, no "+" or spaces (e.g. 923001234567)
+    const WHATSAPP_NUMBER = "92XXXXXXXXXX";
+
+    const $ = id => document.getElementById(id);
+    const money = n => "Rs. " + Math.round(n).toLocaleString("en-PK");
+    document.querySelectorAll(".wa-link").forEach(link => link.href = "https://wa.me/" + WHATSAPP_NUMBER);
+    if (window.lucide) lucide.createIcons();
+
+    // ===== Navigation and scroll reveals =====
+    const menu = $("mobile-menu"), menuButton = $("menu-open");
+    function setMenu(open) {
+      menu.classList.toggle("open", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      menuButton.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) $("menu-close").focus(); else menuButton.focus();
+    }
+    menuButton.addEventListener("click", () => setMenu(true));
+    $("menu-close").addEventListener("click", () => setMenu(false));
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
+    window.addEventListener("scroll", () => $("nav").classList.toggle("scrolled", scrollY > 50), {passive:true});
+
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
+    }), {threshold:.08});
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const statsObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll(".stat-number").forEach(el => {
+        const target = Number(el.dataset.target), start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now-start)/1400,1);
+          el.textContent = Math.round(target*(1-Math.pow(1-progress,3))) + (el.dataset.suffix || "");
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      statsObserver.unobserve(entry.target);
+    }), {threshold:.25});
+    statsObserver.observe($("stats"));
+
+    // ===== Budget estimator (example prices, edit here) =====
+    const venueRates = {"Indoor Hall":120000,"Garden":180000,"Banquet":260000,"Destination":550000};
+    const cateringRates = {Standard:1800,Premium:3200,Luxury:5500};
+    const extraPrices = {Decor:90000,Photography:75000,"Live Music":120000,Lighting:55000,"Floral Arrangement":65000,"Invitation Design":18000};
+    const eventMultipliers = {Wedding:1.2,"Corporate Event":1.1,"Birthday Party":1,Engagement:1.05,"Baby Shower":.9,"Cultural Festival":1.15};
+    const barNames = ["Venue","Catering","Decor","Extras"];
+    const barElements = {};
+    barNames.forEach(name => {
+      const row = document.createElement("div"); row.className = "bar-row";
+      const label = document.createElement("div"); label.className = "bar-label";
+      const title = document.createElement("span"); title.textContent = name;
+      const amount = document.createElement("span");
+      label.append(title,amount);
+      const track = document.createElement("div"); track.className = "bar-track";
+      const fill = document.createElement("div"); fill.className = "bar-fill";
+      track.append(fill); row.append(label,track); $("estimate-bars").append(row);
+      barElements[name] = {amount,fill};
+    });
+    function updateEstimate() {
+      const guests = Number($("estimate-guests").value);
+      $("estimate-guests-value").value = guests;
+      const venue = venueRates[$("estimate-venue").value];
+      const catering = guests*cateringRates[$("estimate-catering").value];
+      const chosen = [...document.querySelectorAll(".estimate-extra:checked")].map(el => el.value);
+      const decor = chosen.filter(x => x === "Decor" || x === "Floral Arrangement").reduce((n,x) => n+extraPrices[x],0);
+      const extras = chosen.filter(x => x !== "Decor" && x !== "Floral Arrangement").reduce((n,x) => n+extraPrices[x],0);
+      const multiplier = eventMultipliers[$("estimate-type").value];
+      const values = {Venue:venue*multiplier,Catering:catering*multiplier,Decor:decor*multiplier,Extras:extras*multiplier};
+      const total = Object.values(values).reduce((a,b) => a+b,0);
+      $("estimate-total").textContent = money(total);
+      barNames.forEach(name => {
+        barElements[name].amount.textContent = money(values[name]);
+        barElements[name].fill.style.width = (total ? values[name]/total*100 : 0) + "%";
+      });
+    }
+    document.querySelectorAll("#estimator input,#estimator select").forEach(el => el.addEventListener("input",updateEstimate));
+    updateEstimate();
+
+    // ===== Form helpers shared by quote, package, and theme buttons =====
+    function selectEvent(value) {
+      $("form-event-type").value = value;
+      document.querySelectorAll("#form-event-chips button").forEach(chip => {
+        const active = chip.dataset.value === value;
+        chip.classList.toggle("selected",active);
+        chip.setAttribute("aria-pressed",String(active));
+      });
+      $("error-event").textContent = "";
+    }
+    document.querySelectorAll("#form-event-chips button").forEach(button => button.addEventListener("click",() => selectEvent(button.dataset.value)));
+    $("quote-link").addEventListener("click",() => {
+      selectEvent($("estimate-type").value);
+      $("form-guests").value = $("estimate-guests").value;
+      $("form-guests-value").value = $("form-guests").value;
+    });
+    document.querySelectorAll(".package-request").forEach(link => link.addEventListener("click",() => { $("form-package").value = link.dataset.package; }));
+    $("form-guests").addEventListener("input",() => $("form-guests-value").value = $("form-guests").value);
+    $("form-budget").addEventListener("input",() => $("form-budget-value").value = money(Number($("form-budget").value)));
+
+    // ===== Event style quiz =====
+    let quizIndex = 0;
+    const quizAnswers = [];
+    const questions = [...document.querySelectorAll(".quiz-question")];
+    const recommendations = {
+      Royal:["Royal Burgundy Gala","A regal celebration with dramatic details and a wonderfully warm welcome."],
+      Garden:["Teal Garden Soirée","An open-air gathering inspired by natural beauty and effortless connection."],
+      Modern:["Modern Minimal","Clean lines, considered details, and an atmosphere of quiet confidence."],
+      Rustic:["Rustic Romance","Soft textures, heartfelt details, and a beautifully relaxed feeling."]
+    };
+    function showQuestion() {
+      $("quiz-flow").classList.remove("hidden"); $("quiz-result").classList.add("hidden");
+      questions.forEach((question,index) => question.classList.toggle("hidden",index !== quizIndex));
+      $("quiz-step-label").textContent = `QUESTION ${quizIndex+1} OF 4`;
+      $("quiz-progress-fill").style.width = ((quizIndex+1)/4*100) + "%";
+      $("quiz-back").classList.toggle("hidden",quizIndex === 0);
+    }
+    document.querySelectorAll(".answer").forEach(button => button.addEventListener("click",() => {
+      quizAnswers[quizIndex] = button.dataset.answer;
+      if (quizIndex < 3) { quizIndex++; showQuestion(); }
+      else {
+        const [name,description] = recommendations[quizAnswers[0]];
+        $("result-name").textContent = name;
+        $("result-description").textContent = description + ` Your ${quizAnswers[1].toLowerCase()} celebration at ${quizAnswers[2].toLowerCase()} with an ${quizAnswers[3].toLowerCase()} color mood will be uniquely yours.`;
+        $("quiz-flow").classList.add("hidden"); $("quiz-result").classList.remove("hidden");
+      }
+    }));
+    $("quiz-back").addEventListener("click",() => { if (quizIndex > 0) { quizIndex--; showQuestion(); } });
+    $("retake-quiz").addEventListener("click",() => { quizIndex = 0; quizAnswers.length = 0; showQuestion(); });
+    $("plan-theme").addEventListener("click",() => {
+      const theme = $("result-name").textContent;
+      const existing = $("form-notes").value.trim();
+      $("form-notes").value = existing ? existing + "\nPreferred theme: " + theme : "Preferred theme: " + theme;
+    });
+
+    // ===== Planning timeline =====
+    const milestones = [
+      ["12 months before","Choose your vision and book the venue",12,0],
+      ["9 months before","Confirm key vendors and your initial guest list",9,0],
+      ["6 months before","Confirm catering and event design",6,0],
+      ["3 months before","Send invitations and refine the schedule",3,0],
+      ["1 month before","Finalize your guest list and vendor details",1,0],
+      ["1 week before","Complete your final walkthrough",0,7],
+      ["Event day","Celebrate every moment",0,0]
+    ];
+    function calendarDay(date) { return new Date(date.getFullYear(),date.getMonth(),date.getDate()); }
+    function updateTimeline() {
+      const value = $("timeline-date").value;
+      if (!value) { $("countdown").textContent = ""; $("timeline-list").replaceChildren(); return; }
+      const parts = value.split("-").map(Number), event = new Date(parts[0],parts[1]-1,parts[2]);
+      const today = calendarDay(new Date());
+      const days = Math.ceil((event-today)/86400000);
+      $("countdown").textContent = days > 0 ? `${days} days to go` : days === 0 ? "It's your event day!" : "Your event date has passed";
+      const list = $("timeline-list"); list.replaceChildren();
+      milestones.forEach(([label,task,months,subtractDays]) => {
+        const date = new Date(event);
+        if (months) {
+          const originalDay = date.getDate();
+          date.setDate(1); date.setMonth(date.getMonth()-months);
+          date.setDate(Math.min(originalDay,new Date(date.getFullYear(),date.getMonth()+1,0).getDate()));
+        }
+        if (subtractDays) date.setDate(date.getDate()-subtractDays);
+        const item = document.createElement("div"); item.className = "milestone";
+        const checkLabel = document.createElement("label");
+        const check = document.createElement("input"); check.type = "checkbox"; check.setAttribute("aria-label",`Complete ${label}: ${task}`);
+        const text = document.createElement("span"), title = document.createElement("strong"), info = document.createElement("small");
+        title.textContent = label + " — " + task;
+        info.textContent = (date < today ? "Start now · " : "") + date.toLocaleDateString("en-PK",{day:"numeric",month:"long",year:"numeric"});
+        text.append(title,info); checkLabel.append(check,text); item.append(checkLabel); list.append(item);
+      });
+    }
+    $("timeline-date").addEventListener("change",updateTimeline);
+
+    // ===== Review carousel =====
+    let reviewIndex = 0;
+    const reviews = [...document.querySelectorAll(".review")];
+    function showReview(index) {
+      reviewIndex = (index+reviews.length) % reviews.length;
+      reviews.forEach((item,i) => item.classList.toggle("hidden",i !== reviewIndex));
+    }
+    $("review-prev").addEventListener("click",() => showReview(reviewIndex-1));
+    $("review-next").addEventListener("click",() => showReview(reviewIndex+1));
+
+    // ===== Multi-step enquiry form (Formspree) =====
+    let formStep = 0;
+    const formSteps = [...document.querySelectorAll(".form-step")], stops = [...document.querySelectorAll(".step-stop")];
+    function showFormStep(index) {
+      formStep = index;
+      formSteps.forEach((el,i) => el.classList.toggle("hidden",i !== index));
+      stops.forEach((el,i) => { el.classList.toggle("active",i === index); el.classList.toggle("done",i < index); });
+      $("form-back").classList.toggle("hidden",index === 0);
+      $("form-next").classList.toggle("hidden",index === 2);
+      $("form-submit").classList.toggle("hidden",index !== 2);
+    }
+    function fieldError(id,message) { $("error-"+id).textContent = message; return !message; }
+    function validateStep(index) {
+      if (index === 0) {
+        const name = $("form-name"), email = $("form-email"), phone = $("form-phone");
+        const validName = fieldError("name",name.value.trim() ? "" : "Please enter your name.");
+        const validEmail = fieldError("email",email.validity.valid && email.value.trim() ? "" : "Please enter a valid email address.");
+        const validPhone = fieldError("phone",phone.value.trim() ? "" : "Please enter your phone number.");
+        if (!validName) name.focus(); else if (!validEmail) email.focus(); else if (!validPhone) phone.focus();
+        return validName && validEmail && validPhone;
+      }
+      if (index === 1) {
+        const validEvent = fieldError("event",$("form-event-type").value ? "" : "Please choose an event type.");
+        const validDate = fieldError("date",$("form-date").value ? "" : "Please select your event date.");
+        if (!validEvent) document.querySelector("#form-event-chips button").focus(); else if (!validDate) $("form-date").focus();
+        return validEvent && validDate;
+      }
+      return true;
+    }
+    $("form-next").addEventListener("click",() => { if (validateStep(formStep)) showFormStep(Math.min(2,formStep+1)); });
+    $("form-back").addEventListener("click",() => showFormStep(Math.max(0,formStep-1)));
+    $("enquiry-form").addEventListener("submit",async event => {
+      event.preventDefault();
+      if (!validateStep(0)) { showFormStep(0); validateStep(0); return; }
+      if (!validateStep(1)) { showFormStep(1); validateStep(1); return; }
+      const submit = $("form-submit"), status = $("form-status");
+      submit.disabled = true;
+      document.querySelector(".submit-ready").classList.add("hidden");
+      document.querySelector(".submit-sending").classList.remove("hidden");
+      status.textContent = "";
+      try {
+        const form = event.currentTarget;
+        if (form.action.includes("YOUR_FORM_ID")) throw new Error("Form endpoint is not configured");
+        const response = await fetch(form.action,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});
+        if (!response.ok) throw new Error("Submission failed");
+        status.textContent = "Thank you! We'll contact you within 24 hours.";
+        status.style.color = "var(--burgundy)";
+        form.reset(); selectEvent(""); $("form-guests-value").value = "150"; $("form-budget-value").value = money(1000000); showFormStep(0);
+      } catch (error) {
+        status.textContent = "Something went wrong. Please try again.";
+        status.style.color = "var(--burgundy)";
+      } finally {
+        submit.disabled = false;
+        document.querySelector(".submit-ready").classList.remove("hidden");
+        document.querySelector(".submit-sending").classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
